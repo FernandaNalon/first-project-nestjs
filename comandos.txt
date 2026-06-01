@@ -1,4 +1,5 @@
 Fazer pelo terminal:
+
 Instalação da CLI
 npm install -g @nestjs/cli
 
@@ -11,36 +12,138 @@ nest new primeiro-projeto
 Escolher:
 npm
 
-ABRIR NO VSCODE OU EXECUTAR NO TERMINAL:
+ABRIR NO VSCODE OU EXECUTAR NO TERMINAL
+
 Executar projeto
 npm run start:dev
 
 Testar:
-Navegador:
 http://localhost:3000
-Resultado: Hello World!
+
+Resultado:
+Hello World!
+
+----------------------------------
+
+Apresentar a arquitetura básica do NestJS:
+
+main.ts → inicialização da aplicação
+module → organização
+controller → recebe requisições
+service → lógica de negócio
 
 Perguntas:
-Quem atende o cliente? Controller.
-Quem executa a lógica? Service.
-Quem organiza tudo? Module.
 
-Criando um Módulo:
+Quem atende o cliente?
+Controller
+
+Quem executa a lógica?
+Service
+
+Quem organiza tudo?
+Module
+
+Quem inicia a aplicação?
+main.ts
+
+----------------------------------
+
+Criando um módulo
 
 Tema: Produtos
 
-Gerar módulo: nest g module produtos
-Gerar controller: nest g controller produtos
-Gerar service: nest g service produtos
+Gerar módulo:
+nest g module produtos
 
-Estrutura:
+Gerar service:
+nest g service produtos
+
+Gerar controller:
+nest g controller produtos
+
+Estrutura gerada:
+
 produtos
 │
 ├── produtos.module.ts
 ├── produtos.controller.ts
 ├── produtos.service.ts
 
-Começamos pelo service, depois o controller.
-Teste no navegador: http://localhost:3000/produtos
+----------------------------------
 
-Depois faz a implementação de novas rotas (como a POST);
+Implementação do Service
+
+- Criar tipo Produto
+- Criar array de produtos
+- Criar método listarProdutos()
+
+----------------------------------
+
+Implementação do Controller
+
+- Injetar ProdutosService
+- Criar rota GET com @Get()
+- Consumir listarProdutos()
+
+Teste:
+http://localhost:3000/produtos
+
+----------------------------------
+
+Explicação dos principais decorators
+
+@Controller()
+@Get()
+@Post()
+@Injectable()
+@Body()
+
+----------------------------------
+
+Implementação de novas rotas
+
+POST /produtos
+
+Criar método cadastrarProduto() no service
+
+Criar rota @Post() no controller
+
+Utilizar @Body() para capturar os dados enviados
+
+----------------------------------
+
+Teste no Thunder Client
+
+POST
+http://localhost:3000/produtos
+
+Body:
+
+{
+  "id": 3,
+  "nome": "Teclado"
+}
+
+----------------------------------
+
+Fechamento
+
+Fluxo da requisição:
+
+Cliente
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Resposta
+
+Comparação com Express:
+
+Express:
+Rota + lógica geralmente ficam próximas
+
+NestJS:
+Controller → recebe
+Service → processa
+Module → organiza
